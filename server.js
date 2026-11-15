@@ -243,7 +243,7 @@ app.post('/api/queue/next', auth('doctor'), wrap(async (q, s) => {
 }));
 
 // ---------- Reports, messages, config ----------
-app.get('/api/config', (q, s) => s.json({ hospital: H, emergency: process.env.EMERGENCY_NUMBER || '112', ambulance: process.env.AMBULANCE_NUMBER || '108', phone: process.env.HOSPITAL_PHONE || '+91 00000 00000', email: process.env.HOSPITAL_EMAIL || '', address: process.env.HOSPITAL_ADDRESS || 'Add your hospital address in .env', grievance: process.env.GRIEVANCE_OFFICER || '' }));
+app.get('/api/config', (q, s) => s.json({ hospital: H, emergency: process.env.EMERGENCY_NUMBER || '112', ambulance: process.env.AMBULANCE_NUMBER || '108', phone: process.env.HOSPITAL_PHONE || '+91 98993 65230', email: process.env.HOSPITAL_EMAIL || '', address: process.env.HOSPITAL_ADDRESS || 'Gurgaon Road, Near Radha Krishan Mandir, Opposite Corporation Bank, Badshahpur, Sector 66, Gurugram, Haryana 122101 / 122018', grievance: process.env.GRIEVANCE_OFFICER || '' }));
 async function makeReport(q, s, patientId, b) {
   const p = await User.findOne({ _id: patientId, role: 'patient' });
   if (!p || !b.title) return s.status(400).json({ error: 'Choose a patient and add a report title' });
