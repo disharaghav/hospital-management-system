@@ -37,3 +37,4 @@ Forgot/reset password by email link (1 hour), patient feedback shown on the home
 ## Privacy & consent
 Registration and booking need a consent checkbox (time and policy version are stored). Privacy Policy page at #/privacy and a footer link. Patients can delete their account and data from Dashboard > Profile. IMPORTANT: the policy text is a template. The hospital's legal advisor must review it, and set GRIEVANCE_OFFICER in .env, before real patients use the site. If you change the text, change POLICY in server.js.
 # hospital-management-system
+# hospital-management-system
