@@ -1,11 +1,20 @@
 const $ = s => document.querySelector(s), app = $('#app');
 const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let user = null, token = localStorage.token, doctors = [], cfg = {}, queue = {}, fb = [];
+let toastTimer = null;
 const api = async (p, m = 'GET', b) => {
   const r = await fetch('/api' + p, { method: m, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: b ? JSON.stringify(b) : undefined });
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Something went wrong'); return d;
 };
-const toast = (m, bad) => { const t = $('#toast'); t.textContent = m; t.className = 'show' + (bad ? ' bad' : ''); setTimeout(() => t.className = '', 3500); };
+const toast = (m, bad) => {
+  const t = $('#toast');
+  clearTimeout(toastTimer);
+  t.textContent = m;
+  t.className = 'show' + (bad ? ' bad' : '');
+  t.setAttribute('role', bad ? 'alert' : 'status');
+  t.setAttribute('aria-live', bad ? 'assertive' : 'polite');
+  toastTimer = setTimeout(() => { t.className = ''; }, 4000);
+};
 const data = f => Object.fromEntries(new FormData(f));
 const SLOTS = []; for (let h = 9; h < 17; h++) for (const m of ['00', '30']) SLOTS.push(String(h).padStart(2, '0') + ':' + m);
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -181,17 +190,18 @@ const forms = {
     if (identifier.includes('@')) payload.email = identifier.toLowerCase();
     else payload.phone = identifier.replace(/\D/g, '');
     login(await api('/auth/login', 'POST', payload));
+    toast('Login successful. Welcome back, ' + user.name + '!');
     location.hash = '#/dashboard';
   }
 };
-const act = async (fn, msg) => { try { await fn(); toast(msg); render(); } catch (x) { toast(x.message, true); } };
+const act = async (fn, msg) => { try { await fn(); if (msg) toast(msg); render(); } catch (x) { toast(x.message === 'Wrong email/mobile number or password' ? 'Incorrect email or mobile number, or password. Please try again.' : x.message, true); } };
 window.setStatus = (id, s) => act(() => api(`/appointments/${id}/status`, 'PATCH', { status: s }), 'Appointment ' + s);
 window.cancelA = id => confirm('Cancel this appointment?') && act(() => api(`/appointments/${id}/cancel`, 'PATCH'), 'Appointment cancelled');
 window.resched = id => { const date = prompt('New date (YYYY-MM-DD):'), time = date && prompt('New time (HH:MM, e.g. 10:30):'); if (date && time) act(() => api(`/appointments/${id}/reschedule`, 'PATCH', { date, time }), 'Rescheduled'); };
 window.addReport = id => { const title = prompt('Report title (e.g. Blood test):'), notes = title && prompt('Report notes / prescription:'); if (title) act(() => api(`/appointments/${id}/report`, 'POST', { title, notes }), 'Report added'); };
 window.delDoc = id => confirm('Remove this doctor?') && act(() => api('/doctors/' + id, 'DELETE'), 'Doctor removed');
 window.delPat = id => confirm('Remove this patient?') && act(() => api('/admin/patients/' + id, 'DELETE'), 'Patient removed');
-window.sendMail = f => { act(async () => { const r = await api('/admin/email', 'POST', data(f)); toast('Email sent to ' + r.sent + ' person(s)'); f.reset(); }, 'Done'); return false; };
+window.sendMail = f => { act(async () => { const r = await api('/admin/email', 'POST', data(f)); f.reset(); toast('Email sent to ' + r.sent + ' person(s)'); }); return false; };
 window.emailPat = id => { const s = $('#mto'); s.value = id; s.scrollIntoView({ behavior: 'smooth', block: 'center' }); s.focus(); };
 window.confirmPat = id => act(() => api(`/admin/patients/${id}/confirmation`, 'POST'), 'Confirmation email sent');
 window.msgPat = id => { const message = prompt('Message to the patient (sent by email):'); if (message) act(() => api(`/appointments/${id}/message`, 'POST', { message }), 'Message sent'); };
@@ -332,7 +342,7 @@ async function render() {
     app.classList.remove('route-animate');
     void app.offsetWidth;
     app.classList.add('route-animate');
-    const f = $('#f'); if (f && forms[key]) f.onsubmit = async ev => { ev.preventDefault(); try { await forms[key](data(f)); } catch (x) { toast(x.message, true); } nav(); };
+    const f = $('#f'); if (f && forms[key]) f.onsubmit = async ev => { ev.preventDefault(); try { await forms[key](data(f)); } catch (x) { toast(x.message === 'Wrong email/mobile number or password' ? 'Incorrect email or mobile number, or password. Please try again.' : x.message, true); } nav(); };
   } catch (x) { app.innerHTML = `<p>Could not load: ${e(x.message)}</p>`; }
 }
 addEventListener('hashchange', render); render();
