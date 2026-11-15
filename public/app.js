@@ -143,9 +143,18 @@ ${fb.length ? `<div class="review-panel"><div class="section-head"><span>Testimo
 
   privacy: () => `<div class="privacy-shell"><div class="privacy-panel"><h1 class="privacy-title"><span class="privacy-title-mark" aria-hidden="true">✓</span>Privacy Policy</h1><p class="small privacy-version">${e(cfg.hospital)} · Version 1.0</p>
 <div class="privacy-highlight"><span class="privacy-highlight-icon" aria-hidden="true">🔒</span><div><b>Your privacy, clearly explained</b><p>We use your information to support your care. You can review your details in your dashboard and request correction or deletion. We do not sell your data or use it for advertising.</p></div></div>
-<nav class="privacy-toc" aria-label="Privacy policy sections"><b>All policy points</b><div class="privacy-toc-links">
-<button type="button" onclick="document.getElementById('privacy-who').scrollIntoView({behavior:'smooth'})">Who we are</button><button type="button" onclick="document.getElementById('privacy-collect').scrollIntoView({behavior:'smooth'})">What we collect</button><button type="button" onclick="document.getElementById('privacy-use').scrollIntoView({behavior:'smooth'})">How we use data</button><button type="button" onclick="document.getElementById('privacy-sharing').scrollIntoView({behavior:'smooth'})">Data sharing</button><button type="button" onclick="document.getElementById('privacy-retention').scrollIntoView({behavior:'smooth'})">Data retention</button><button type="button" onclick="document.getElementById('privacy-rights').scrollIntoView({behavior:'smooth'})">Your rights</button><button type="button" onclick="document.getElementById('privacy-security').scrollIntoView({behavior:'smooth'})">Security</button><button type="button" onclick="document.getElementById('privacy-children').scrollIntoView({behavior:'smooth'})">Children</button><button type="button" onclick="document.getElementById('privacy-contact').scrollIntoView({behavior:'smooth'})">Complaints &amp; contact</button><button type="button" onclick="document.getElementById('privacy-changes').scrollIntoView({behavior:'smooth'})">Policy changes</button>
-</div></nav>
+<section class="privacy-points"><h2>Privacy policy points</h2><ul>
+<li><b>Who we are</b><span>${e(cfg.hospital)} operates this website for appointments, tokens, and medical reports.</span></li>
+<li><b>What we collect</b><span>Contact and profile details, appointment information, and reports or notes added by hospital staff. Passwords are stored in hashed form.</span></li>
+<li><b>How we use your data</b><span>To manage care, appointments, tokens, reports, and service messages. We do not sell data or use it for advertising.</span></li>
+<li><b>Who can access it</b><span>Authorized hospital staff and doctors, plus service providers who handle hosting, database, or email services for the hospital.</span></li>
+<li><b>How long we keep it</b><span>Account data is kept while your account is active. Medical records may be retained as required by law.</span></li>
+<li><b>Your rights</b><span>You can view your details, request a correction, withdraw consent, or request deletion, subject to legal record-keeping requirements.</span></li>
+<li><b>Security</b><span>We use hashed passwords, role-based access, and secure connections to protect your information.</span></li>
+<li><b>Children</b><span>A parent or guardian should register and book for patients under 18.</span></li>
+<li><b>Complaints and contact</b><span>${cfg.grievance ? 'Grievance officer: ' + e(cfg.grievance) + ' · ' : ''}${e(cfg.phone)}${cfg.email ? ' · ' + e(cfg.email) : ''} · ${e(cfg.address)}</span></li>
+<li><b>Policy changes</b><span>Updates to the policy and its version will be shown on this page.</span></li>
+</ul></section>
 <h2 id="privacy-who">Who we are</h2><p>${e(cfg.hospital)} ("we") runs this website for appointments, tokens and medical reports. We decide why and how your personal data is used.</p>
 <h2 id="privacy-collect">What we collect</h2><p>Your name, date of birth, gender, email, mobile number and address; your password (stored in scrambled form, never as plain text); your appointment details; and the reports or notes our doctors and staff add for you.</p>
 <h2 id="privacy-use">Why we use it</h2><p>To book and manage your appointments, give you a token, send you emails about your visit, keep your reports in your dashboard, and contact you about your care. We do not sell your data and we do not use it for advertising.</p>
@@ -227,8 +236,21 @@ async function dashboard() {
     const tk = tokenCard(list) || '<div class="card"><b>My token</b><br><span class="small">No active token yet. You will receive one when your appointment is confirmed.</span></div>';
     const emerg = `<div class="card" style="border-left:6px solid var(--red);max-width:420px"><b>Emergency help, 24×7</b><br>Emergency: <b>${e(cfg.emergency)}</b><br>Ambulance: <b>${e(cfg.ambulance)}</b><br><span class="small">${e(cfg.address)}</span></div>`;
     const repHtml = reps.map(r => `<div class="card" style="margin-bottom:10px"><b>${e(r.title)}</b> <span class="small">· ${e(r.by)} · ${new Date(r.createdAt).toLocaleDateString()}</span><br>${e(r.notes)}${r.fileName ? `<br><button class="btn sm alt" onclick="dlReport('${r._id}')">Download ${e(r.fileName)}</button>` : ''}</div>`).join('') || '<p class="small">No reports yet. They will appear here when the hospital sends them.</p>';
+    const privacyPoints = [
+      ['Who we are', `${e(cfg.hospital)} operates this portal for appointments, queue tokens, and medical reports.`],
+      ['What we collect', 'Your name, date of birth, gender, email, mobile number, address, appointment details, and reports or notes added by hospital staff. Passwords are stored in hashed form.'],
+      ['How we use your data', 'We use your details to manage care, appointments, tokens, reports, and service messages. We do not sell your data or use it for advertising.'],
+      ['Who can access it', 'Only hospital staff and doctors who need the information, plus service providers handling hosting, database, or email services on the hospital’s behalf.'],
+      ['How long we keep it', 'We keep account data while your account is active and retain medical records as required by law. Deletion requests remove data unless the law requires a record to be kept.'],
+      ['Your choices and rights', 'You can view your details, request a correction, withdraw consent, or request deletion. You can delete your account from Dashboard → Profile.'],
+      ['Security', 'The site uses hashed passwords, role-based access, and secure connections to protect your information.'],
+      ['Children', 'A parent or guardian should register and book on behalf of patients under 18.'],
+      ['Contact and complaints', `${cfg.grievance ? 'Grievance officer: ' + e(cfg.grievance) + ' · ' : ''}${e(cfg.phone)}${cfg.email ? ' · ' + e(cfg.email) : ''} · ${e(cfg.address)}`],
+      ['Policy updates', 'If the policy changes, the updated text and version will appear on the Privacy Policy page.']
+    ];
+    const privacyPanel = `<section class="dashboard-privacy"><div class="dashboard-privacy-heading"><span aria-hidden="true">🔒</span><div><h2>Privacy policy points</h2><p>How your information is collected, used, protected, and what choices you have.</p></div></div><div class="dashboard-privacy-grid">${privacyPoints.map(([title, detail]) => `<article class="dashboard-privacy-point"><h3>${title}</h3><p>${detail}</p></article>`).join('')}</div><a class="dashboard-privacy-link" href="#/privacy">Read the complete Privacy Policy</a></section>`;
     const body = {
-      overview: `<div class="grid">${tk}<div class="card"><b>Next appointment</b><br>${next ? `${e(next.doctor?.name)}<br>${next.date} at ${next.time}<br><span class="st ${next.status}">${next.status}</span>` : '<span class="small">No appointments yet. <a href="#/book">Book an appointment</a></span>'}</div><div class="card"><div class="stat">${reps.length}</div>Medical reports</div><div class="card"><div class="stat">${list.length}</div>Total appointments</div></div><h2>Emergency help</h2><br>${emerg}`,
+      overview: `<div class="grid">${tk}<div class="card"><b>Next appointment</b><br>${next ? `${e(next.doctor?.name)}<br>${next.date} at ${next.time}<br><span class="st ${next.status}">${next.status}</span>` : '<span class="small">No appointments yet. <a href="#/book">Book an appointment</a></span>'}</div><div class="card"><div class="stat">${reps.length}</div>Medical reports</div><div class="card"><div class="stat">${list.length}</div>Total appointments</div></div><h2>Emergency help</h2><br>${emerg}${privacyPanel}`,
       token: `<div class="grid">${tk}</div>`,
       appointments: `<p><a class="btn" href="#/book">Book a new appointment</a></p><h2>Upcoming</h2>${apptTable(upc, 'patient')}<h2>Past</h2>${apptTable(prev, 'patient')}`,
       reports: `<h2>Medical reports</h2><br>${repHtml}`,

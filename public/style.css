@@ -1800,8 +1800,8 @@ footer .fg a:hover {
 
 .privacy-panel {
     width: min(980px, 100%);
-    background: linear-gradient(135deg, rgba(8, 24, 30, 0.62), rgba(8, 28, 33, 0.42));
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(135deg, rgba(8, 24, 30, 0.72), rgba(8, 28, 33, 0.58));
+    border: 1px solid rgba(255, 255, 255, 0.38);
     border-radius: 30px;
     padding: 26px 24px 22px;
     box-shadow: 0 26px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, .1);
@@ -1875,49 +1875,6 @@ footer .fg a:hover {
     backdrop-filter: blur(14px);
 }
 
-.privacy-toc {
-    display: grid;
-    gap: 11px;
-    margin: 18px 0 22px;
-    padding: 16px;
-    border: 1px solid rgba(255, 255, 255, .22);
-    border-radius: 17px;
-    background: rgba(235, 252, 249, .09);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-}
-
-.privacy-toc > b {
-    color: #c8fff6;
-    font-size: 14px;
-}
-
-.privacy-toc-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.privacy-toc-links button {
-    padding: 7px 11px;
-    border: 1px solid rgba(180, 250, 239, .28);
-    border-radius: 999px;
-    background: rgba(15, 118, 110, .18);
-    color: #f4fffd;
-    font: 600 12px Outfit, system-ui, sans-serif;
-    cursor: pointer;
-    transition: background .16s ease, transform .16s ease, border-color .16s ease;
-}
-
-.privacy-toc-links button:hover,
-.privacy-toc-links button:focus-visible {
-    border-color: rgba(180, 250, 239, .65);
-    outline: none;
-    background: rgba(15, 118, 110, .42);
-    transform: translateY(-1px);
-}
-
 .privacy-highlight-icon {
     flex: 0 0 auto;
     font-size: 22px;
@@ -1939,6 +1896,59 @@ footer .fg a:hover {
     background: none;
     color: rgba(255, 255, 255, .94);
     line-height: 1.65;
+}
+
+.privacy-panel .privacy-points {
+    margin: 18px 0 24px;
+    padding: clamp(14px, 2.5vw, 22px);
+    border: 1px solid rgba(178, 250, 238, .3);
+    border-radius: 20px;
+    background: linear-gradient(140deg, rgba(15, 118, 110, .16), rgba(255, 255, 255, .06));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 14px 32px rgba(0, 0, 0, .12);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.privacy-panel .privacy-points h2 {
+    width: fit-content;
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #c7fff5;
+    font-size: clamp(17px, 2vw, 21px);
+}
+
+.privacy-points ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.privacy-points li {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    padding: 13px 14px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 13px;
+    background: rgba(4, 18, 23, .34);
+}
+
+.privacy-points li b {
+    color: #bffff3;
+    font-size: 13px;
+}
+
+.privacy-points li span {
+    color: rgba(255, 255, 255, .9);
+    font-size: 12px;
+    line-height: 1.55;
 }
 
 .privacy-panel h2 {
@@ -1980,6 +1990,17 @@ footer .fg a:hover {
 .privacy-panel p+p,
 .privacy-panel h2+p {
     margin-top: 0;
+}
+
+@keyframes privacyPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .dashboard-shell {
@@ -2071,6 +2092,86 @@ footer .fg a:hover {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 18px;
+}
+
+.dashboard-privacy {
+    display: grid;
+    gap: 16px;
+    padding: clamp(17px, 3vw, 26px);
+    border: 1px solid rgba(180, 250, 239, .32);
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(15, 118, 110, .2), rgba(255, 255, 255, .07));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 16px 34px rgba(0, 0, 0, .16);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+.dashboard-privacy-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.dashboard-privacy-heading > span {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 1px solid rgba(180, 250, 239, .32);
+    border-radius: 13px;
+    background: rgba(15, 118, 110, .28);
+    font-size: 20px;
+}
+
+.dashboard-panel .dashboard-privacy-heading h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(18px, 2vw, 22px);
+}
+
+.dashboard-privacy-heading p {
+    margin: 3px 0 0;
+    color: rgba(255, 255, 255, .78);
+    font-size: 13px;
+}
+
+.dashboard-privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 11px;
+}
+
+.dashboard-privacy-point {
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 14px;
+    background: rgba(4, 18, 23, .38);
+}
+
+.dashboard-panel .dashboard-privacy-point h3 {
+    margin: 0 0 6px;
+    color: #c5fff5;
+    font-size: 14px;
+}
+
+.dashboard-privacy-point p {
+    margin: 0;
+    color: rgba(255, 255, 255, .86);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.dashboard-panel .dashboard-privacy-link {
+    width: fit-content;
+    color: #b5fff2;
+    font-weight: 800;
+    text-underline-offset: 4px;
 }
 
 .dashboard-panel .row {
