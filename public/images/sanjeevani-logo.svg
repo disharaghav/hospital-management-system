@@ -1,0 +1,23 @@
+<svg width="220" height="64" viewBox="0 0 220 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="220" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0FB5D8"/>
+      <stop offset="1" stop-color="#0B6E8A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="52" height="52" rx="12" fill="url(#g1)" stroke="#101820" stroke-width="2"/>
+  <path d="M19 18.5H35V25.5H19V18.5ZM22 10.5H32V17.5H22V10.5Z" fill="white"/>
+  <path d="M23 28.5C19 28.5 16.5 30.5 16.5 34.5C16.5 38.5 19 40.5 23 40.5H29C33 40.5 35.5 38.5 35.5 34.5C35.5 30.5 33 28.5 29 28.5H23Z" fill="white" opacity="0.94"/>
+  <path d="M27.5 11.5L33.5 17.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M17 17.5L23 11.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M18 18.5H35" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M29.5 36.5H38.5" stroke="#101820" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M35 22V44" stroke="#101820" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M35.5 13.5C40.3 13.5 44.2 17.4 44.2 22.2V41.4H48.5V22.2C48.5 14.8 42.8 9.1 35.5 9.1V13.5Z" fill="white" opacity="0.18"/>
+  <g opacity="0.9">
+    <path d="M57 22C69 9.5 84 8.5 97 17.5C108.2 25.5 114.2 25.5 127 17.5C138.5 10.2 150 10 162 18" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M67 26C74 32 81 35 89 35C98 35 106 31 112 24" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="180" y="35" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0F2340" letter-spacing="0.5">SANJEEVANI</text>
+  <text x="180" y="52" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#0F2340" letter-spacing="0.8">HOSPITALS</text>
+</svg>
