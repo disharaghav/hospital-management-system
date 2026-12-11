@@ -9,10 +9,7 @@ Stack: Node.js + Express, MongoDB (Mongoose), JWT auth, bcrypt, Nodemailer. Fron
 
 On first start the app creates the admin and 12 doctors across 12 specializations.
 
-## Logins
-- Admin: `admin@sanjeevanihospital.com` / `Admin@123` (change in `.env`)
-- Doctors: `<firstname>.<lastname>@sanjeevanihospital.com` / `Doctor@123` (e.g. `anil.sharma@sanjeevanihospital.com`)
-- Patients: register on the site (Patient ID generated automatically)
+
 
 ## Emails (Nodemailer)
 Registration (patient + admin), appointment booked (patient + admin + doctor), approved/rejected/completed, cancelled, rescheduled, 24-hour reminder (hourly check), new report notice. Reports are never emailed, only a portal link. Without SMTP settings, emails print in the console. For Gmail use an App Password.
